@@ -1,0 +1,41 @@
+{
+  "name": "boids-lake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Swallows and fish flocking over a sunset lake: a rich, interactive 2D boids demo (swinging goal, per-agent lag, soft walls, fish scaring, sprite facing/pitch hysteresis, spatial grid).",
+  "keywords": [
+    "boids",
+    "flocking",
+    "simulation",
+    "canvas",
+    "typescript",
+    "game-dev",
+    "procedural-art"
+  ],
+  "homepage": "https://kumi0708.github.io/boids-lake/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumi0708/boids-lake.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && vite build",
+    "docs:charts": "node scripts/charts.ts",
+    "docs:capture": "node scripts/capture.ts",
+    "docs": "npm run docs:charts && npm run docs:capture",
+    "smoke": "vite build && node scripts/smoke.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "birdSpeed": {
+    "mean": 106.2,
+    "turn": 54.8,
+    "fastest": 153
+  },
+  "lapSpeed": {
+    "mean": 107.2,
+    "turn": 82.9,
+    "fastest": 115.1
+  },
+  "scare": {
+    "scared": 18,
+    "of": 20,
+    "peak": 11.9,
+    "peakAt": 0.7,
+    "offAt5s": 1.2
+  },
+  "grid": [
+    {
+      "n": 24,
+      "gridChecks": 411,
+      "bruteChecks": 552,
+      "uniformGridChecks": 354,
+      "gridMs": 0.008,
+      "bruteMs": 0.01
+    },
+    {
+      "n": 48,
+      "gridChecks": 1703,
+      "bruteChecks": 2256,
+      "uniformGridChecks": 694,
+      "gridMs": 0.025,
+      "bruteMs": 0.023
+    },
+    {
+      "n": 96,
+      "gridChecks": 6803,
+      "bruteChecks": 9120,
+      "uniformGridChecks": 1556,
+      "gridMs": 0.081,
+      "bruteMs": 0.088
+    },
+    {
+      "n": 192,
+      "gridChecks": 26836,
+      "bruteChecks": 36672,
+      "uniformGridChecks": 3496,
+      "gridMs": 0.272,
+      "bruteMs": 0.352
+    },
+    {
+      "n": 384,
+      "gridChecks": 107726,
+      "bruteChecks": 147072,
+      "uniformGridChecks": 8238,
+      "gridMs": 0.994,
+      "bruteMs": 1.475
+    },
+    {
+      "n": 768,
+      "gridChecks": 432834,
+      "bruteChecks": 589056,
+      "uniformGridChecks": 16368,
+      "gridMs": 3.85,
+      "bruteMs": 6.231
+    }
+  ],
+  "facing": {
+    "signFlipsPerBird": 6.9,
+    "hysteresisFlipsPerBird": 4
+  },
+  "lag": {
+    "capShare": 12.8
+  }
+}
