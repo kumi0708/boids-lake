@@ -298,6 +298,8 @@ async function main(): Promise<void> {
   const h = await startHarness();
   try {
     if (want('hero')) await still(h, `${OUT}/hero.jpg`, 'seed=7');
+    // Link-preview card (og:image) served by GitHub Pages.
+    if (want('og')) await still(h, 'public/og.jpg', 'seed=7', { size: [1200, 630] });
     if (want('walls')) await still(h, `${OUT}/walls.jpg`, 'seed=7&walls=1');
     for (const lang of LANGS) {
       if (want('rules')) {
