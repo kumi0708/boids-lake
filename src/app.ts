@@ -51,6 +51,7 @@ export class App {
   private statsTimer = 0;
   private cardTimer = 0;
   private toastTimer = 0;
+  private toastKey: keyof Strings | null = null;
   private readonly capture: boolean;
   private downAt = { x: 0, y: 0, t: 0 };
   private options: LakeOptions;
@@ -237,7 +238,7 @@ export class App {
 
   skim(): void {
     const ok = this.world.triggerSkim();
-    this.toast(ok ? this.S.toastSkim : this.S.toastNoSkim);
+    this.toast(ok ? 'toastSkim' : 'toastNoSkim');
   }
 
   setPitfall(key: PitfallKey, on: boolean, announce = true): void {
@@ -281,7 +282,7 @@ export class App {
     }
     if (announce) {
       const pf = PITFALLS.find((p) => p.key === key)!;
-      if (on) this.toast(this.S[pf.note] as string, 4.5);
+      if (on) this.toast(pf.note, 4.5);
       this.panel?.refresh();
     }
   }
@@ -310,10 +311,12 @@ export class App {
     this.panel.build();
   }
 
-  private toast(text: string, seconds = 2.4): void {
+  /** Shows a message by string key, so a language switch can re-translate it while visible. */
+  private toast(key: keyof Strings, seconds = 2.4): void {
     const t = document.getElementById('toast');
     if (!t) return;
-    t.textContent = text;
+    this.toastKey = key;
+    t.textContent = this.S[key] as string;
     t.classList.add('show');
     this.toastTimer = seconds;
   }
@@ -511,6 +514,8 @@ export class App {
   private applyStrings(): void {
     const S = this.S;
     document.documentElement.lang = this.lang;
+    const toastEl = document.getElementById('toast');
+    if (toastEl && this.toastKey && this.toastTimer > 0) toastEl.textContent = S[this.toastKey] as string;
     const set = (id: string, text: string): void => {
       const e = document.getElementById(id);
       if (e) e.textContent = text;
